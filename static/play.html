@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Начало игры · MPS</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/play.css">
+  <script src="/static/play.js?v=2" defer></script>
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">MPS / НОВАЯ ИГРА</p><h1>Всё начинается здесь</h1></div><a href="/">← Пульт ESP32</a></header>
+    <p class="intro">Выберите сложность и время. Игра начнётся по кнопке на бомбе.</p>
+    <ol class="steps" aria-label="Этапы запуска">
+      <li id="step-setup" aria-current="step">01 · Настройка</li>
+      <li id="step-ready">02 · Кнопка на бомбе</li>
+      <li id="step-started">03 · Игра</li>
+    </ol>
+    <section>
+      <form id="prepare-form">
+        <fieldset id="settings">
+          <legend>Уровень сложности</legend>
+          <div class="levels">
+            <label class="choice"><input type="radio" name="level" value="easy" checked><span class="dot easy"></span>Лёгкий</label>
+            <label class="choice"><input type="radio" name="level" value="medium"><span class="dot medium"></span>Средний</label>
+            <label class="choice"><input type="radio" name="level" value="hard"><span class="dot hard"></span>Сложный</label>
+          </div>
+          <h2 class="time-title">Время игры</h2>
+          <div class="fields">
+            <label>Минуты<input id="minutes" type="number" min="0" max="1440" step="1" value="8" required></label>
+            <label>Секунды<input id="seconds" type="number" min="0" max="59" step="1" value="0" required></label>
+          </div>
+          <button type="submit">Подготовить игру →</button>
+        </fieldset>
+      </form>
+      <div id="game-status" role="status" aria-live="polite">
+        <h2 id="status-title">Готовы к игре?</h2>
+        <p id="status-detail">После отправки дождитесь подтверждения устройства.</p>
+      </div>
+      <p id="new-game" hidden><a href="/play">Настроить новую игру</a></p>
+      <button id="check-status" class="secondary" type="button" hidden>Проверить подключение ещё раз</button>
+      <button id="resend-settings" class="secondary" type="button" hidden>Отправить настройки повторно</button>
+    </section>
+    <footer>Отсчёт времени и работа головоломок выполняются на устройстве.</footer>
+  </main>
+</body>
+</html>

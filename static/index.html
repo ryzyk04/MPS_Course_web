@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пульт ESP32</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">MPS / CONTROL PANEL</p><h1>Пульт ESP32</h1></div>
+      <nav class="header-links" aria-label="Навигация">
+        <a class="guide-link" href="/play">Новая игра →</a>
+        <a class="guide-link" href="/guide">Руководство по игре <span aria-hidden="true">→</span></a>
+        <a href="/history">История игр</a>
+        <a href="/docs">Документация API</a>
+      </nav>
+    </header>
+    <p class="intro">Задайте параметры и отправьте команды устройству.</p>
+    <p id="esp-link" role="status"></p>
+    <div id="notice" role="status" aria-live="polite">Отправляйте команды кнопками ниже.</div>
+    <section aria-labelledby="buzzer-title">
+      <div class="section-head"><span class="number">01</span><h2 id="buzzer-title">Пищалка</h2></div>
+      <form id="buzzer-form">
+        <div class="fields">
+          <label>Длительность, сек<input id="buzzer-duration" type="number" min="0.05" max="60" step="0.05" value="0.5" required></label>
+          <label>Частота, Гц<input id="buzzer-frequency" type="number" min="20" max="20000" step="1" value="1000" required></label>
+        </div>
+        <div id="presets" class="presets" aria-label="Шаблоны пищалки"></div>
+        <button type="submit">Отправить сигнал</button>
+      </form>
+      <p class="hint">Готовые мелодии — нажмите, чтобы отправить.</p>
+      <div id="melodies" class="melodies" aria-label="Мелодии победы, поражения и звуковые эффекты"></div>
+    </section>
+    <section aria-labelledby="timer-title">
+      <div class="section-head"><span class="number">02</span><h2 id="timer-title">Таймер</h2></div>
+      <form id="timer-form">
+        <label>Время таймера, сек<input id="timer-duration" type="number" min="1" max="86400" step="1" value="60" required></label>
+        <button type="submit" class="secondary">Установить время</button>
+      </form>
+      <div class="actions"><button id="timer-start" type="button">▶ Старт</button><button id="timer-stop" class="stop" type="button">■ Стоп</button></div>
+      <div class="actions timer-adjust"><button id="timer-minus" class="secondary" type="button">−10 сек</button><button id="timer-plus" class="secondary" type="button">+10 сек</button></div>
+      <p class="hint">±10 сек изменяет оставшееся время на ESP32, в том числе во время отсчёта.</p>
+      <p class="hint">Сначала отправьте время кнопкой «Установить время», затем «Старт». Отсчёт выполняется на ESP32.</p>
+    </section>
+    <section aria-labelledby="difficulty-title">
+      <div class="section-head"><span class="number">03</span><h2 id="difficulty-title">Начало игры</h2></div>
+      <p class="intro">Выберите сложность и время, дождитесь готовности устройства и начните игру кнопкой на бомбе.</p>
+      <a class="guide-link" href="/play">Подготовить игру →</a>
+    </section>
+    <section aria-labelledby="colors-title">
+      <div class="section-head"><span class="number">04</span><h2 id="colors-title">Цвет подсветки</h2></div>
+      <div id="colors" class="colors" role="group" aria-label="Отправить цвет подсветки"></div>
+      <p class="hint">Нажатие отправляет команду установки цвета на ESP32.</p>
+    </section>
+    <footer>Панель сохраняет команды на сервере. Их выполнение зависит от подключения ESP32.</footer>
+  </main>
+</body>
+</html>

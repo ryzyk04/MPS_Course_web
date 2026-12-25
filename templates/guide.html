@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руководство по обезвреживанию · MPS</title>
+  <link rel="stylesheet" href="/static/guide.css">
+</head>
+<body id="top">
+  <main class="shell">
+    <header class="masthead">
+      <a class="back" href="/">← Пульт ESP32</a>
+      <span class="stamp">MPS / ИГРОВОЕ РУКОВОДСТВО</span>
+    </header>
+    <section id="round-result" hidden role="status">
+      <h2></h2><a href="/play">Новая игра</a>
+    </section>
+    <dialog id="defeat-dialog" aria-labelledby="defeat-title">
+      <form method="dialog"><button autofocus aria-label="Закрыть окно">×</button></form>
+      <h2 id="defeat-title">Время вышло</h2>
+      <p>Раунд проигран.</p>
+      <a href="/history">История игр</a>
+    </dialog>
+    <script defer src="/static/game-result.js?v=2"></script>
+    <div class="cover">
+      <span class="kicker">ПАМЯТКА ОПЕРАТОРА · 01—03</span>
+      <h1>Руководство по обезвреживанию</h1>
+      <p>Найдите свой модуль и уровень сложности. Держите под рукой четыре цифры сида с индикатора.</p>
+      <div class="cover-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="layout">
+      <nav class="contents" aria-label="Содержание">
+        <p>СОДЕРЖАНИЕ</p>
+        <a href="#как-пользоваться-руководством"><span>00</span>Подготовка</a>
+        <a href="#провода"><span>01</span>Провода</a>
+        <a href="#саймон"><span>02</span>Саймон</a>
+        <a href="#лабиринт"><span>03</span>Лабиринт</a>
+        <a class="to-top" href="#top">↑ К началу</a>
+      </nav>
+      <article class="manual" aria-label="Правила игры">
+        <!-- GUIDE_CONTENT -->
+      </article>
+    </div>
+    <footer><a href="#top">↑ К началу</a><a href="/">← Пульт ESP32</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+main { max-width: 860px; }
+.steps { display: flex; padding: 0; gap: 10px; list-style: none; margin: 28px 0; }
+.steps li { flex: 1; border-top: 3px solid #d5e0e2; padding-top: 12px; color: #647c87; font-size: 13px; }
+.steps li[aria-current] { border-color: #146b78; color: #146b78; font-weight: 700; }
+fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+legend { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+.choice { display: flex; gap: 8px; align-items: center; padding: 16px 12px; border: 1px solid #d7e2e7; border-radius: 10px; cursor: pointer; }
+.choice:has(input:checked) { border-color: #146b78; background: #eef7f7; }
+.choice input { width: auto; margin: 0; accent-color: #146b78; }
+.choice .dot { flex-shrink: 0; margin: 0; }
+.time-title { margin: 28px 0 16px; }
+#game-status { border-top: 1px solid #dce5e9; margin-top: 24px; padding: 24px 0 0; }
+#status-detail { color: #526e79; line-height: 1.65; margin-bottom: 0; }
+#game-status.ready { color: #146b78; }
+#game-status.error { color: #a33e31; }
+#check-status { margin-top: 16px; }
+@media (max-width: 520px) { .steps { gap: 6px; } .steps li { font-size: 11px; } }
